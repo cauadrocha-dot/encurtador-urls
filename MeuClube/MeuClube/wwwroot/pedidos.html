@@ -1,0 +1,170 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - MeuClube</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <div class="layout-painel">
+
+        <aside class="menu-lateral">
+            <div class="logo-menu">
+                <h2>MeuClube</h2>
+                <span>Gestão Esportiva</span>
+            </div>
+
+            <nav id="menuAdmin">
+                <a href="painel-admin.html" class="link-menu">Painel</a>
+                <a href="alunos.html" class="link-menu">Alunos</a>
+                <a href="instrutores.html" class="link-menu">Instrutores</a>
+                <a href="esportes.html" class="link-menu">Esportes</a>
+                <a href="planos.html" class="link-menu">Planos</a>
+                <a href="turmas.html" class="link-menu">Turmas</a>
+                <a href="horarios.html" class="link-menu">Horários</a>
+                <a href="matriculas.html" class="link-menu">Matrículas</a>
+                <a href="pagamentos.html" class="link-menu">Pagamentos</a>
+                <a href="pedidos.html" class="link-menu ativo">Pedidos</a>
+            </nav>
+
+            <nav id="menuInstrutor" hidden>
+                <a href="painel-instrutor.html" class="link-menu">Painel</a>
+                <a href="pedidos.html" class="link-menu ativo">Meus pedidos</a>
+            </nav>
+
+            <button class="btn-sair" onclick="sair()">Sair do sistema</button>
+        </aside>
+
+        <main class="conteudo-painel">
+
+            <header class="topo-painel">
+                <div>
+                    <h1>Gerenciamento de Pedidos</h1>
+                    <p>Solicitações de materiais e equipamentos do clube.</p>
+                </div>
+
+                <div class="usuario-painel">
+                    <span id="tipoUsuario">Usuário</span>
+                    <strong id="nomeUsuario"></strong>
+                </div>
+            </header>
+
+            <section class="conteudo-pagina">
+
+                <div class="titulo-pagina">
+                    <div>
+                        <h2>Pedidos</h2>
+                        <p>Cadastre solicitações e acompanhe o andamento dos pedidos.</p>
+                    </div>
+                </div>
+
+                <div class="cards-resumo">
+
+                    <div class="card-resumo">
+                        <span>Total de pedidos</span>
+                        <strong id="totalPedidos">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Pendentes</span>
+                        <strong id="pedidosPendentes">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Em andamento</span>
+                        <strong id="pedidosAndamento">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Atendidos</span>
+                        <strong id="pedidosAtendidos">0</strong>
+                    </div>
+
+                </div>
+
+                <section class="formulario-planos" id="secaoCadastro">
+
+                    <div class="titulo-formulario">
+                        <h2>Solicitar materiais ou equipamentos</h2>
+                    </div>
+
+                    <form id="formPedido">
+
+                        <div class="campos-formulario">
+
+                            <div id="selecaoInstrutor" hidden>
+                                <label for="instrutorId">Instrutor:</label>
+                                <select id="instrutorId">
+                                    <option value="">Selecione um instrutor</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="observacoesPedido">Observações gerais:</label>
+                                <textarea id="observacoesPedido"
+                                          placeholder="Explique o motivo da solicitação"></textarea>
+                            </div>
+
+                        </div>
+
+                        <h3>Itens solicitados</h3>
+
+                        <div id="listaItens"></div>
+
+                        <div class="acoes-formulario">
+                            <button type="button" onclick="adicionarItem()">
+                                + Adicionar outro item
+                            </button>
+
+                            <button type="submit" id="btnSalvar">
+                                Enviar Pedido
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <p id="mensagemPedido"></p>
+
+                </section>
+
+                <section class="lista-planos">
+
+                    <div class="titulo-lista">
+                        <div>
+                            <h2>Pedidos cadastrados</h2>
+                            <p>Consulte os pedidos e acompanhe seus status.</p>
+                        </div>
+                    </div>
+
+                    <div class="tabela-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Instrutor</th>
+                                    <th>Data</th>
+                                    <th>Itens</th>
+                                    <th>Observações</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabelaPedidos"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="JS/pedidos.js"></script>
+</body>
+</html>

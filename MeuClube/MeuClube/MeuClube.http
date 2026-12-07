@@ -1,0 +1,6 @@
+@MeuClube_HostAddress = http://localhost:5283
+
+GET {{MeuClube_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,145 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Aluno - MeuClube</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <div class="layout-painel">
+
+        <aside class="menu-lateral">
+
+            <div class="logo-menu">
+                <h2>MeuClube</h2>
+                <p>Área do Aluno</p>
+            </div>
+
+            <nav>
+                <a href="painel-aluno.html" class="link-menu ativo">Início</a>
+                <a href="#meus-dados" class="link-menu">Meus Dados</a>
+                <a href="#minhas-matriculas" class="link-menu">Matrículas</a>
+                <a href="#meus-pagamentos" class="link-menu">Pagamentos</a>
+                <a href="#meus-horarios" class="link-menu">Horários</a>
+            </nav>
+
+            <button id="btnSair" class="btn-sair">Sair</button>
+
+        </aside>
+
+        <main class="conteudo-painel">
+
+            <header class="topo-painel">
+                <div>
+                    <h1>Painel do Aluno</h1>
+                    <p>Bem-vindo, <span id="nomeAluno">Aluno</span>!</p>
+                </div>
+            </header>
+
+            <p id="mensagemPainel"></p>
+
+            <section id="meus-dados" class="area-informacoes">
+
+                <h2>Meus Dados</h2>
+
+                <div class="card-painel">
+                    <p><strong>Nome:</strong> <span id="dadosNome">-</span></p>
+                    <p><strong>E-mail:</strong> <span id="dadosEmail">-</span></p>
+                    <p><strong>CPF:</strong> <span id="dadosCpf">-</span></p>
+                    <p><strong>Telefone:</strong> <span id="dadosTelefone">-</span></p>
+                    <p><strong>Endereço:</strong> <span id="dadosEndereco">-</span></p>
+                </div>
+
+            </section>
+
+            <section id="minhas-matriculas" class="area-informacoes">
+
+                <h2>Minhas Matrículas</h2>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Turma</th>
+                                <th>Plano</th>
+                                <th>Início</th>
+                                <th>Término</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaMatriculas">
+                            <tr>
+                                <td colspan="5">Carregando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section id="meus-pagamentos" class="area-informacoes">
+
+                <h2>Meus Pagamentos</h2>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Valor</th>
+                                <th>Vencimento</th>
+                                <th>Pagamento</th>
+                                <th>Forma</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaPagamentos">
+                            <tr>
+                                <td colspan="5">Carregando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section id="meus-horarios" class="area-informacoes">
+
+                <h2>Meus Horários</h2>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Turma</th>
+                                <th>Esporte</th>
+                                <th>Dia</th>
+                                <th>Início</th>
+                                <th>Término</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaHorarios">
+                            <tr>
+                                <td colspan="5">Carregando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="JS/painel-aluno.js"></script>
+
+</body>
+
+</html>

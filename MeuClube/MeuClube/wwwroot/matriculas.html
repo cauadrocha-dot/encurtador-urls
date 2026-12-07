@@ -1,0 +1,230 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrículas - MeuClube</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <div class="layout-painel">
+
+        <aside class="menu-lateral">
+
+            <div class="logo-menu">
+                <h2>MeuClube</h2>
+                <span>Gestão Esportiva</span>
+            </div>
+
+            <nav>
+                <a href="painel-admin.html" class="link-menu">
+                    Início
+                </a>
+
+                <a href="alunos.html" class="link-menu">
+                    Alunos
+                </a>
+
+                <a href="instrutores.html" class="link-menu">
+                    Instrutores
+                </a>
+
+                <a href="esportes.html" class="link-menu">
+                    Esportes
+                </a>
+
+                <a href="planos.html" class="link-menu">
+                    Planos
+                </a>
+
+                <a href="turmas.html" class="link-menu">
+                    Turmas
+                </a>
+
+                <a href="horarios.html" class="link-menu">
+                    Horários
+                </a>
+
+                <a href="matriculas.html" class="link-menu ativo">
+                    Matrículas
+                </a>
+
+                <a href="pagamentos.html" class="link-menu">
+                    Pagamentos
+                </a>
+
+                <a href="pedidos.html" class="link-menu">
+                    Pedidos
+                </a>
+            </nav>
+
+            <button class="btn-sair" onclick="sair()">
+                Sair do sistema
+            </button>
+
+        </aside>
+
+        <main class="conteudo-painel">
+
+            <header class="topo-painel">
+                <div>
+                    <h1>Gerenciar Matrículas</h1>
+                    <p>Organize as inscrições dos alunos nas turmas.</p>
+                </div>
+
+                <div class="usuario-painel">
+                    <span>Administrador</span>
+                    <strong id="nomeAdmin"></strong>
+                </div>
+            </header>
+
+            <section class="conteudo-pagina">
+
+                <div class="titulo-pagina">
+                    <div>
+                        <h2>Matrículas</h2>
+                        <p>Cadastre, consulte e gerencie as matrículas.</p>
+                    </div>
+                </div>
+
+                <div class="cards-resumo">
+
+                    <div class="card-resumo">
+                        <span>Total de matrículas</span>
+                        <strong id="totalMatriculas">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Matrículas ativas</span>
+                        <strong id="matriculasAtivas">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Pendentes</span>
+                        <strong id="matriculasPendentes">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Encerradas ou canceladas</span>
+                        <strong id="matriculasEncerradas">0</strong>
+                    </div>
+
+                </div>
+
+                <section class="formulario-planos">
+
+                    <div class="titulo-formulario">
+                        <div>
+                            <h2 id="tituloFormulario">Cadastrar Matrícula</h2>
+                            <p>Preencha os dados para registrar uma matrícula.</p>
+                        </div>
+                    </div>
+
+                    <form id="formMatricula">
+
+                        <div class="campos-formulario">
+
+                            <div>
+                                <label for="alunoId">Aluno:</label>
+                                <select id="alunoId" required>
+                                    <option value="">Selecione um aluno</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="turmaId">Turma:</label>
+                                <select id="turmaId" required>
+                                    <option value="">Selecione uma turma</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="planoId">Plano:</label>
+                                <select id="planoId" required>
+                                    <option value="">Selecione um plano</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="dataInicio">Data de início:</label>
+                                <input type="date" id="dataInicio" required>
+                            </div>
+
+                            <div>
+                                <label for="dataFim">Data de término:</label>
+                                <input type="date" id="dataFim" required>
+                            </div>
+
+                            <div>
+                                <label for="status">Status:</label>
+                                <select id="status" required>
+                                    <option value="Ativa">Ativa</option>
+                                    <option value="Pendente">Pendente</option>
+                                    <option value="Encerrada">Encerrada</option>
+                                    <option value="Cancelada">Cancelada</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="acoes-formulario">
+                            <button type="submit" id="btnSalvar">
+                                Cadastrar Matrícula
+                            </button>
+
+                            <button type="button" id="btnCancelar"
+                                    onclick="cancelarEdicao()" hidden>
+                                Cancelar edição
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <p id="mensagemMatricula"></p>
+
+                </section>
+
+                <section class="lista-planos">
+
+                    <div class="titulo-lista">
+                        <div>
+                            <h2>Matrículas cadastradas</h2>
+                            <p>Consulte e gerencie as inscrições dos alunos.</p>
+                        </div>
+                    </div>
+
+                    <div class="tabela-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Aluno</th>
+                                    <th>Turma</th>
+                                    <th>Plano</th>
+                                    <th>Início</th>
+                                    <th>Término</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabelaMatriculas"></tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="JS/matriculas.js"></script>
+
+</body>
+</html>

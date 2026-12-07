@@ -1,0 +1,197 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamentos - MeuClube</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <div class="layout-painel">
+
+        <aside class="menu-lateral">
+            <div class="logo-menu">
+                <h2>MeuClube</h2>
+                <span>Gestão Esportiva</span>
+            </div>
+
+            <nav>
+                <a href="painel-admin.html" class="link-menu">Painel</a>
+                <a href="alunos.html" class="link-menu">Alunos</a>
+                <a href="instrutores.html" class="link-menu">Instrutores</a>
+                <a href="esportes.html" class="link-menu">Esportes</a>
+                <a href="planos.html" class="link-menu">Planos</a>
+                <a href="turmas.html" class="link-menu">Turmas</a>
+                <a href="horarios.html" class="link-menu">Horários</a>
+                <a href="matriculas.html" class="link-menu">Matrículas</a>
+                <a href="pagamentos.html" class="link-menu ativo">Pagamentos</a>
+                <a href="pedidos.html" class="link-menu">Pedidos</a>
+            </nav>
+
+            <button class="btn-sair" onclick="sair()">Sair do sistema</button>
+        </aside>
+
+        <main class="conteudo-painel">
+
+            <header class="topo-painel">
+                <div>
+                    <h1>Gerenciamento de Pagamentos</h1>
+                    <p>Controle os pagamentos das matrículas do clube.</p>
+                </div>
+
+                <div class="usuario-painel">
+                    <span>Administrador</span>
+                    <strong id="nomeAdmin"></strong>
+                </div>
+            </header>
+
+            <section class="conteudo-pagina">
+
+                <div class="titulo-pagina">
+                    <div>
+                        <h2>Pagamentos</h2>
+                        <p>Cadastre, consulte e atualize os pagamentos dos alunos.</p>
+                    </div>
+                </div>
+
+                <div class="cards-resumo">
+
+                    <div class="card-resumo">
+                        <span>Total de pagamentos</span>
+                        <strong id="totalPagamentos">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Pagamentos realizados</span>
+                        <strong id="pagamentosPagos">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Pagamentos pendentes</span>
+                        <strong id="pagamentosPendentes">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Pagamentos atrasados</span>
+                        <strong id="pagamentosAtrasados">0</strong>
+                    </div>
+
+                </div>
+
+                <section class="formulario-planos">
+
+                    <div class="titulo-formulario">
+                        <h2 id="tituloFormulario">Cadastrar Pagamento</h2>
+                    </div>
+
+                    <form id="formPagamento">
+
+                        <div class="campos-formulario">
+
+                            <div>
+                                <label for="matriculaId">Matrícula:</label>
+                                <select id="matriculaId" required>
+                                    <option value="">Selecione uma matrícula</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="valor">Valor (R$):</label>
+                                <input type="number" id="valor" step="0.01" min="0.01" required>
+                            </div>
+
+                            <div>
+                                <label for="dataVencimento">Data de vencimento:</label>
+                                <input type="date" id="dataVencimento" required>
+                            </div>
+
+                            <div>
+                                <label for="dataPagamento">Data do pagamento:</label>
+                                <input type="date" id="dataPagamento">
+                            </div>
+
+                            <div>
+                                <label for="status">Status:</label>
+                                <select id="status" required>
+                                    <option value="Pendente">Pendente</option>
+                                    <option value="Pago">Pago</option>
+                                    <option value="Atrasado">Atrasado</option>
+                                    <option value="Cancelado">Cancelado</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="formaPagamento">Forma de pagamento:</label>
+                                <select id="formaPagamento" required>
+                                    <option value="">Selecione</option>
+                                    <option value="Dinheiro">Dinheiro</option>
+                                    <option value="Pix">Pix</option>
+                                    <option value="Cartao">Cartão</option>
+                                    <option value="Transferencia">Transferência</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="observacoes">Observações:</label>
+                                <textarea id="observacoes"></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="acoes-formulario">
+                            <button type="submit" id="btnSalvar">Cadastrar Pagamento</button>
+
+                            <button type="button" id="btnCancelar"
+                                    onclick="cancelarEdicao()" hidden>
+                                Cancelar edição
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <p id="mensagemPagamento"></p>
+
+                </section>
+
+                <section class="lista-planos">
+
+                    <div class="titulo-lista">
+                        <div>
+                            <h2>Pagamentos cadastrados</h2>
+                            <p>Consulte e gerencie os pagamentos registrados.</p>
+                        </div>
+                    </div>
+
+                    <div class="tabela-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Matrícula</th>
+                                    <th>Valor</th>
+                                    <th>Vencimento</th>
+                                    <th>Pagamento</th>
+                                    <th>Status</th>
+                                    <th>Forma</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabelaPagamentos"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="JS/pagamentos.js"></script>
+</body>
+</html>

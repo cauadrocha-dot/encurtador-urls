@@ -1,0 +1,145 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Horários - MeuClube</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="pagina-agenda">
+
+    <header class="agenda-cabecalho">
+        <div>
+            <h1>MeuClube</h1>
+            <p>Agenda de horários</p>
+        </div>
+
+        <div class="agenda-usuario">
+            <span id="nomeAdmin"></span>
+            <button onclick="voltarPainel()">Voltar</button>
+            <button onclick="sair()">Sair</button>
+        </div>
+    </header>
+
+    <main class="agenda-container">
+
+        <section class="agenda-topo">
+            <div>
+                <h2>Agenda semanal</h2>
+                <p>Visualize e organize os horários das turmas.</p>
+            </div>
+
+            <button class="agenda-botao-novo"
+                    onclick="abrirFormulario()">
+                + Novo horário
+            </button>
+        </section>
+
+        <section class="agenda-navegacao">
+            <div class="agenda-controles">
+                <button onclick="mudarSemana(-1)">‹</button>
+                <button onclick="irParaHoje()">Hoje</button>
+                <button onclick="mudarSemana(1)">›</button>
+            </div>
+
+            <h3 id="periodoSemana"></h3>
+        </section>
+
+        <p id="mensagemHorario"></p>
+
+        <section class="agenda-calendario">
+            <div class="agenda-cabecalho-grade">
+                <div class="agenda-coluna-vazia"></div>
+                <div id="cabecalhoDias" class="agenda-dias"></div>
+            </div>
+
+            <div class="agenda-corpo">
+                <div id="colunaHoras" class="agenda-horas"></div>
+                <div id="gradeDias" class="agenda-grade-dias"></div>
+            </div>
+        </section>
+
+        <section id="areaFormulario" class="agenda-formulario" hidden>
+            <div class="agenda-formulario-topo">
+                <h2 id="tituloFormulario">Cadastrar Horário</h2>
+                <button type="button" onclick="fecharFormulario()">✕</button>
+            </div>
+
+            <form id="formHorario">
+
+                <div class="agenda-campos">
+                    <div>
+                        <label for="turmaId">Turma:</label>
+                        <select id="turmaId" required>
+                            <option value="">Selecione uma turma</option>
+                        </select>
+                    </div>
+
+                    <div>
+
+                        <label for="diaSemana">Dia da semana:</label>
+                        <select id="diaSemana" required>
+                            <option value="">Selecione</option>
+                            <option value="Segunda">Segunda-feira</option>
+                            <option value="Terca">Terça-feira</option>
+                            <option value="Quarta">Quarta-feira</option>
+                            <option value="Quinta">Quinta-feira</option>
+                            <option value="Sexta">Sexta-feira</option>
+                            <option value="Sabado">Sábado</option>
+                            <option value="Domingo">Domingo</option>
+                        </select>
+
+                    </div>
+
+                    <div>
+                        <label for="horaInicio">Hora de início:</label>
+                        <input type="time" id="horaInicio" required>
+                    </div>
+
+                    <div>
+                        <label for="horaFim">Hora de término:</label>
+                        <input type="time" id="horaFim" required>
+                    </div>
+                </div>
+
+                <div class="agenda-formulario-acoes">
+                    <button type="submit" id="btnSalvar">
+                        Cadastrar Horário
+                    </button>
+
+                    <button type="button" id="btnCancelar"
+                            onclick="cancelarEdicao()" hidden>
+                        Cancelar edição
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="agenda-lista">
+            <h2>Horários cadastrados</h2>
+            <p>Consulte todos os horários e gerencie as aulas.</p>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Turma</th>
+                            <th>Dia</th>
+                            <th>Início</th>
+                            <th>Término</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaHorarios"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="JS/horarios.js"></script>
+</body>
+</html>

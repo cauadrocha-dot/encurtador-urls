@@ -1,0 +1,160 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo | MeuClube</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <div class="layout-painel">
+
+        <aside class="menu-lateral">
+
+            <div class="logo-menu">
+                <h2>MeuClube</h2>
+                <p>Gestão Esportiva</p>
+            </div>
+
+            <nav>
+                <a href="painel-admin.html" class="link-menu ativo">Início</a>
+                <a href="alunos.html" class="link-menu">Alunos</a>
+                <a href="instrutores.html" class="link-menu">Instrutores</a>
+                <a href="esportes.html" class="link-menu">Esportes</a>
+                <a href="planos.html" class="link-menu">Planos</a>
+                <a href="turmas.html" class="link-menu">Turmas</a>
+                <a href="horarios.html" class="link-menu">Horários</a>
+                <a href="matriculas.html" class="link-menu">Matrículas</a>
+                <a href="pagamentos.html" class="link-menu">Pagamentos</a>
+                <a href="pedidos.html" class="link-menu">Pedidos</a>
+            </nav>
+
+            <button id="btnSair" class="btn-sair">
+                Sair do sistema
+            </button>
+
+        </aside>
+
+        <main class="conteudo-painel">
+
+            <header class="topo-painel">
+
+                <div>
+                    <h1>Painel Administrativo</h1>
+                    <p>Acompanhe as informações gerais do MeuClube.</p>
+                </div>
+
+                <div class="usuario-painel">
+                    <span>Administrador</span>
+                    <strong id="nomeAdmin">Administrador</strong>
+                </div>
+
+            </header>
+
+            <section class="conteudo-pagina">
+
+                <div class="titulo-pagina">
+                    <div>
+                        <h2>Visão geral</h2>
+                        <p>Resumo das atividades e informações do clube.</p>
+                    </div>
+                </div>
+
+                <p id="mensagemPainel"></p>
+
+                <div class="cards-resumo">
+
+                    <div class="card-resumo">
+                        <span>Total de alunos</span>
+                        <strong id="totalAlunos">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Total de instrutores</span>
+                        <strong id="totalInstrutores">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Total de turmas</span>
+                        <strong id="totalTurmas">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Total de matrículas</span>
+                        <strong id="totalMatriculas">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Pagamentos pendentes</span>
+                        <strong id="pagamentosPendentes">0</strong>
+                    </div>
+
+                    <div class="card-resumo">
+                        <span>Pedidos pendentes</span>
+                        <strong id="pedidosPendentes">0</strong>
+                    </div>
+
+                </div>
+
+                <section class="lista-planos">
+
+                    <div class="titulo-lista">
+                        <div>
+                            <h2>Acesso rápido</h2>
+                            <p>Acesse diretamente as principais funcionalidades.</p>
+                        </div>
+                    </div>
+
+                    <div class="atalhos-painel">
+
+                        <a href="alunos.html" class="atalho-painel">
+                            <strong>Alunos</strong>
+                            <span>Gerenciar alunos</span>
+                        </a>
+
+                        <a href="turmas.html" class="atalho-painel">
+                            <strong>Turmas</strong>
+                            <span>Organizar as atividades</span>
+                        </a>
+
+                        <a href="horarios.html" class="atalho-painel">
+                            <strong>Horários</strong>
+                            <span>Consultar a agenda</span>
+                        </a>
+
+                        <a href="matriculas.html" class="atalho-painel">
+                            <strong>Matrículas</strong>
+                            <span>Controlar inscrições</span>
+                        </a>
+
+                        <a href="pagamentos.html" class="atalho-painel">
+                            <strong>Pagamentos</strong>
+                            <span>Acompanhar recebimentos</span>
+                        </a>
+
+                        <a href="pedidos.html" class="atalho-painel">
+                            <strong>Pedidos</strong>
+                            <span>Ver solicitações</span>
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="JS/painel-admin.js"></script>
+
+</body>
+
+</html>

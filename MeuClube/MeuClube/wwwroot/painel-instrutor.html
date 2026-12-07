@@ -1,0 +1,142 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Instrutor - MeuClube</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <div class="layout-painel">
+
+        <aside class="menu-lateral">
+
+            <div class="logo-menu">
+                <h2>MeuClube</h2>
+                <p>Área do Instrutor</p>
+            </div>
+
+            <nav>
+                <a href="painel-instrutor.html" class="link-menu ativo">Início</a>
+                <a href="#minhas-turmas" class="link-menu">Minhas Turmas</a>
+                <a href="#meus-horarios" class="link-menu">Meus Horários</a>
+                <a href="#meus-pedidos" class="link-menu">Meus Pedidos</a>
+                <a href="pedidos.html" class="link-menu">Novo Pedido</a>
+            </nav>
+
+            <button id="btnSair" class="btn-sair">Sair</button>
+
+        </aside>
+
+        <main class="conteudo-painel">
+
+            <header class="topo-painel">
+
+                <p id="mensagemPainel"></p>
+                <div>
+                    <h1>Painel do Instrutor</h1>
+                    <p>Bem-vindo, <span id="nomeInstrutor">Instrutor</span>!</p>
+                </div>
+            </header>
+
+            <section class="area-informacoes">
+
+                <h2>Meus Dados</h2>
+
+                <div class="card-painel">
+                    <p><strong>Nome:</strong> <span id="dadosNome">-</span></p>
+                    <p><strong>E-mail:</strong> <span id="dadosEmail">-</span></p>
+                    <p><strong>CPF:</strong> <span id="dadosCpf">-</span></p>
+                    <p><strong>Telefone:</strong> <span id="dadosTelefone">-</span></p>
+                    <p><strong>Especialidade:</strong> <span id="dadosEspecialidade">-</span></p>
+                </div>
+
+            </section>
+
+            <section id="minhas-turmas" class="area-informacoes">
+
+                <h2>Minhas Turmas</h2>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Turma</th>
+                                <th>Esporte</th>
+                                <th>Nível</th>
+                                <th>Capacidade</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaTurmas">
+                            <tr>
+                                <td colspan="4">Carregando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section id="meus-horarios" class="area-informacoes">
+
+                <h2>Meus Horários</h2>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Turma</th>
+                                <th>Dia</th>
+                                <th>Início</th>
+                                <th>Término</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaHorarios">
+                            <tr>
+                                <td colspan="4">Carregando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section id="meus-pedidos" class="area-informacoes">
+
+                <h2>Meus Pedidos</h2>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Data</th>
+                                <th>Observações</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaPedidos">
+                            <tr>
+                                <td colspan="4">Carregando...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="JS/painel-instrutor.js"></script>
+
+</body>
+
+</html>

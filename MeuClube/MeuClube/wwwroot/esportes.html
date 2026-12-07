@@ -1,0 +1,167 @@
+﻿
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Esportes | MeuClube</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body class="pagina-gerenciamento">
+
+    <div class="gerenciamento-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="gerenciamento-menu">
+
+            <div class="gerenciamento-logo">
+                <h1>MeuClube</h1>
+                <p>Gestão esportiva</p>
+            </div>
+
+            <nav>
+                <a href="painel-admin.html">Início</a>
+                <a href="alunos.html">Alunos</a>
+                <a href="instrutores.html">Instrutores</a>
+                <a href="esportes.html" class="ativo">Esportes</a>
+                <a href="planos.html">Planos</a>
+                <a href="turmas.html">Turmas</a>
+                <a href="horarios.html">Horários</a>
+                <a href="matriculas.html">Matrículas</a>
+                <a href="pagamentos.html">Pagamentos</a>
+                <a href="pedidos.html">Pedidos</a>
+            </nav>
+
+            <div class="gerenciamento-menu-rodape">
+                <span id="nomeAdmin"></span>
+                <button type="button" onclick="sair()">Sair da conta</button>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="gerenciamento-conteudo">
+
+            <header class="gerenciamento-topo">
+                <div>
+                    <p class="gerenciamento-identificacao">
+                        ADMINISTRAÇÃO / ESPORTES
+                    </p>
+
+                    <h2>Gerenciamento de esportes</h2>
+
+                    <p>
+                        Cadastre e organize as modalidades esportivas oferecidas pelo clube.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="botao-voltar"
+                        onclick="voltarPainel()">
+                    Voltar ao painel
+                </button>
+            </header>
+
+            <!-- FORMULÁRIO -->
+            <section class="gerenciamento-card">
+
+                <div class="gerenciamento-titulo-card">
+                    <div>
+                        <h3 id="tituloFormulario">Cadastrar Esporte</h3>
+
+                        <p>
+                            Preencha as informações para adicionar uma modalidade.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="formEsporte">
+
+                    <div class="gerenciamento-form-grid">
+
+                        <div class="campo-gerenciamento">
+                            <label for="nome">Nome do esporte</label>
+
+                            <input type="text"
+                                   id="nome"
+                                   required
+                                   placeholder="Ex: Vôlei">
+                        </div>
+
+                        <div class="campo-gerenciamento campo-completo">
+                            <label for="descricao">Descrição</label>
+
+                            <textarea id="descricao"
+                                      rows="3"
+                                      placeholder="Descreva a modalidade esportiva..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="gerenciamento-acoes">
+
+                        <button type="submit" id="btnSalvar">
+                            Cadastrar esporte
+                        </button>
+
+                        <button type="button"
+                                id="btnCancelar"
+                                class="botao-cancelar"
+                                onclick="cancelarEdicao()"
+                                hidden>
+                            Cancelar edição
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="mensagemEsporte"></p>
+
+            </section>
+
+            <!-- TABELA -->
+            <section class="gerenciamento-card">
+
+                <div class="gerenciamento-titulo-card">
+                    <div>
+                        <h3>Esportes cadastrados</h3>
+
+                        <p>
+                            Consulte e gerencie as modalidades disponíveis no clube.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tabela-container gerenciamento-tabela">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Descrição</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabelaEsportes"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="JS/esportes.js"></script>
+
+</body>
+</html>
